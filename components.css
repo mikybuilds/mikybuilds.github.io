@@ -160,6 +160,7 @@
 .plate-frame img.cur { z-index: 2; }
 .plate-frame img.leaving { z-index: 1; }
 .plate figcaption { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s3); }
+.index-row.active::before { opacity: 1; background: radial-gradient(55% 130% at 0% 50%, var(--glow-c), transparent 72%), var(--bg-2); }
 .index-row.active::after { content: ""; position: absolute; left: calc(-1 * var(--s4)); top: -1px; bottom: 0; width: 2px; background: var(--accent); }
 
 /* footer */

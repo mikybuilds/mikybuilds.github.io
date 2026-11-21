@@ -21,6 +21,9 @@
   --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
   --sel: color-mix(in srgb, var(--accent) 35%, transparent);
   --frame-line: var(--line);
+  /* the lantern glow: the only gradient on the site (DESIGN_RULES 2.2, 6.9) */
+  --glow-c: color-mix(in srgb, var(--accent) 30%, transparent);
+  --glow-b: color-mix(in srgb, var(--accent) 16%, transparent);   /* the big light around the Lanterna lamp */
 
   /* type */
   --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -51,6 +54,7 @@
   --accent: #F5B544; --accent-ink: #F5B544; --on-accent: #14161B;
   --ok: #5FD5A0; --err: #FF8A80;
   --frame-line: var(--line-2);
+  --glow-c: color-mix(in srgb, var(--accent) 20%, transparent); --glow-b: color-mix(in srgb, var(--accent) 20%, transparent);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -61,6 +65,7 @@
     --accent: #F5B544; --accent-ink: #F5B544; --on-accent: #14161B;
     --ok: #5FD5A0; --err: #FF8A80;
     --frame-line: var(--line-2);
+    --glow-c: color-mix(in srgb, var(--accent) 20%, transparent); --glow-b: color-mix(in srgb, var(--accent) 20%, transparent);
     color-scheme: dark;
   }
 }

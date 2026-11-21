@@ -7,6 +7,45 @@
 .intro .actions { margin-top: var(--s6); }
 .sec.first { padding-top: 0; }
 
+/* home intro beside "a typical day" (DESIGN_RULES 6.9) */
+.intro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: var(--s7); align-items: start; }
+.intro-main { grid-column: 1 / 13; min-width: 0; }
+.daylog { grid-column: 1 / 13; min-width: 0; max-width: 560px; }
+.log-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--line-2); }
+.log-clock { display: inline-flex; align-items: baseline; gap: var(--s2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.log-clock[hidden], .log-foot[hidden] { display: none; }
+.log-clock time { color: var(--ink); }
+.log-clock .dot { margin: 0 0 0 var(--s1); }
+.log-list { position: relative; }
+.log-list li { display: grid; grid-template-columns: 44px 76px minmax(0, 1fr); column-gap: var(--s3); align-items: baseline; padding: var(--s2) 0; }
+.log-t { font: 400 13px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.log-who { font: 400 13px/1.4 var(--font-mono); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-what { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.log-list li.later .log-what, .log-list li.later .log-t { color: var(--ink-3); }
+/* the "now" line: the lantern */
+.log-list li.now { position: relative; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 0; isolation: isolate; }
+/* the glow is centred on the "now" label and fades to nothing inside its own box, so no edge of the box shows */
+.log-list li.now::before { content: ""; position: absolute; z-index: -1; inset: -18px 0 -18px -60px; background: radial-gradient(100px 26px at 100px 50%, var(--glow-c), transparent); pointer-events: none; }
+.log-list li.now::after { content: ""; flex: 1; height: 1px; background: var(--accent); }
+.now-t { font: 500 12.5px/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.log-foot { margin-top: var(--s4); color: var(--ink-3); }
+.log-foot b { font-weight: 500; color: var(--ink); }
+/* one line after another, once: 8 lines x 50 ms + the "now" line last, 200 ms each = 600 ms in all (site.js numbers --i) */
+.js .log-list.play li { opacity: 0; transform: translateY(6px); animation: log-in var(--t-base) var(--ease) forwards; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes log-in { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .log-list.play li { opacity: 1; transform: none; animation: none; } }
+/* below 1100px the log sits under the intro: four lines around "now", so the projects stay close to the first screen */
+@media (max-width: 1099px) { .log-list li.far { display: none; } }
+@media (min-width: 1100px) {
+  .intro-main { grid-column: 1 / 8; padding-right: var(--s6); }
+  .daylog { grid-column: 8 / 13; max-width: none; }
+}
+@media (max-width: 759px) {
+  .log-list li { grid-template-columns: 40px minmax(0, 1fr); row-gap: var(--s1); }
+  .log-who { grid-column: 2; grid-row: 1; }
+  .log-what { grid-column: 2; }
+}
+
 /* split block: text 1-7, facts / figure 9-12 */
 .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: var(--s7); align-items: start; }
 .split-main { grid-column: 1 / 8; min-width: 0; }
@@ -112,3 +151,82 @@
   .mt-m { margin-top: 6pt; }
 }
 .split + .steps-label { margin: var(--s7) 0 var(--s4); }
+
+/* ---------- Lanterna page: the lantern (DESIGN_RULES 6.10) ---------- */
+/* the lamp beside the name lights up once and throws its warm light on the top of the page */
+.pagehead.lit { position: relative; isolation: isolate; }
+/* the lamp stands on the baseline of the name like a glyph and rises a little above its capitals (0.86 of the Display size) */
+.lamp-head { position: relative; display: flex; align-items: baseline; gap: var(--s4); margin-top: var(--s3); }
+.pagehead .lamp-head .display { margin-top: 0; }
+.lamp { flex: none; width: auto; height: calc(clamp(40px, 5.4vw, 72px) * 0.86); overflow: visible; }
+.lamp-head::before { content: ""; position: absolute; z-index: -1; left: -140px; top: 50%; width: 460px; height: 380px; transform: translateY(-50%); background: radial-gradient(closest-side, var(--glow-b), transparent); pointer-events: none; }
+/* both end by 600 ms (the one-time intro limit, DESIGN_RULES 8) */
+.js .lamp .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame-in 520ms var(--ease) both 80ms; }
+.js .lamp-head::before { animation: glow-in 440ms var(--ease) both 160ms; }
+@keyframes flame-in { from { opacity: 0; transform: scale(0.35); } }
+@keyframes glow-in { from { opacity: 0; } }
+
+/* a replay of one answer (site tokens, so it follows the theme) */
+.demo { border: 1px solid var(--frame-line); border-radius: var(--r-2); background: var(--surface); overflow: hidden; }
+.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.demo-app { display: inline-flex; align-items: center; gap: var(--s2); font: 500 14px/1.2 var(--font-sans); }
+.lamp-s { width: auto; height: 16px; flex: none; }
+.demo-model { display: inline-flex; align-items: baseline; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* no min-height: while it plays every line keeps its place (hidden, not removed), so the box is the end state from the start */
+.demo-body { display: grid; align-content: start; gap: var(--s4); padding: var(--s5) var(--s4); }
+.demo-q { justify-self: end; max-width: 78%; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-2); font-size: 15px; line-height: 1.5; }
+.demo-a { display: grid; gap: var(--s3); max-width: 62ch; }
+/* the switch note sits above; "thinking" waits in the place of the answer and the answer replaces it there */
+.demo-sw { grid-row: 1; }
+.demo-think, .demo-text { grid-row: 2; grid-column: 1; }
+.demo-meta { grid-row: 3; }
+.demo-think { display: inline-flex; align-items: center; gap: var(--s2); align-self: start; }
+.demo-sw .nw { white-space: nowrap; }
+.demo-think[hidden], .demo-again[hidden], .path-again[hidden], .steps.path .path-dot[hidden] { display: none; }
+.demo-sw { color: var(--accent-ink); }
+.demo-text { font-size: 15px; line-height: 1.6; }
+.demo-text .wd { opacity: 0; transition: opacity var(--t-fast); }
+.demo-text .wd.on { opacity: 1; }
+.demo-meta { color: var(--ink-3); }
+.demo-input { display: flex; align-items: center; min-height: 44px; margin: 0 var(--s4) var(--s4); padding: 0 var(--s4); border: 1px solid var(--line-2); border-radius: var(--r-1); color: var(--ink); font-size: 15px; }
+.demo-typed:empty { display: none; }
+/* one line, like a real input: a long question scrolls out on the left instead of growing the box */
+.demo-typed { display: flex; justify-content: flex-end; min-width: 0; overflow: hidden; white-space: nowrap; }
+.demo-typed:not(:empty) + .demo-ph { display: none; }
+.demo-typed:not(:empty)::after { content: ""; display: inline-block; width: 1px; height: 1.1em; margin-left: 2px; vertical-align: -2px; background: var(--ink); }
+.demo-ph { color: var(--ink-3); }
+.demo-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s4); margin-top: var(--s3); }
+.demo-cap .more { font: 500 14px/1 var(--font-sans); color: var(--ink); }
+
+/* "Perché Lanterna": pinned while the light runs over the words of one statement; scroll-linked, no timed animation */
+.statement { max-width: 24em; font: 500 clamp(26px, 3vw, 40px)/1.25 var(--font-sans); letter-spacing: -0.02em; text-wrap: pretty; }
+.split-main > .h2 + .statement { margin-top: var(--s5); }
+.scrub.on { height: 210vh; padding-top: 0; }
+.scrub.on .scrub-pin { position: sticky; top: calc(60px + 14vh); }
+.scrub.on .w2 { opacity: 0.22; transition: opacity var(--t-fast), color var(--t-fast); }
+.scrub.on .w2.lit { opacity: 1; }
+.scrub.on .w2.edge { opacity: 1; color: var(--accent-ink); }
+@media (max-width: 759px) { .scrub.on { height: 170vh; } .scrub.on .scrub-pin { top: calc(60px + 8vh); } }
+
+/* the path of one message: two stops per step on the steps' own top line; a lantern dot walks them once */
+.steps.path { position: relative; }
+.steps.path .nodes { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); margin-bottom: var(--s3); font: 500 12.5px/1.4 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.steps.path .nodes i { font-style: normal; transition: color var(--t-base); }
+.steps.path .nodes i.on { color: var(--accent-ink); }
+.steps.path li { transition: border-color var(--t-slow) var(--ease); }
+.steps.path li.lit { border-top-color: var(--accent); }
+.steps.path .sep { display: inline; color: var(--ink-3); font-size: 12.5px; }
+.path-dot { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); pointer-events: none; }
+.path-dot::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(closest-side, var(--glow-c), transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .js .lamp .flame, .js .lamp-head::before { animation: none; }
+  .demo-text .wd { transition: none; }
+}
+@media (max-width: 759px) {
+  .lamp-head::before { left: -80px; width: 320px; height: 300px; }
+  .demo-body { padding: var(--s4); }
+  .demo-q { max-width: 92%; }
+  .demo-bar { flex-wrap: wrap; row-gap: var(--s1); }
+  /* the badge keeps the width of the longer model name (mono, 25 characters), so the bar never re-wraps when the model changes */
+  .demo-model [data-m1] { min-width: 30ch; }
+}
