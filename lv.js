@@ -1,11 +1,11 @@
 /* Lanterna's current version, read from its latest GitHub release.
    The pages ship with the numbers that were current when they were built, so they work without this script or when GitHub is unreachable.
-   When a newer release exists, the version, the installer size and the release date are replaced, and the release is put on top of the release log.
+   When a newer release exists, the version, the installer size, the release date and the download buttons' file are replaced, and the release is put on top of the release log.
    The answer is cached for an hour to stay far below GitHub's anonymous rate limit. */
 (function () {
   "use strict";
   var API = "https://api.github.com/repos/mikybuilds/lanterna/releases/latest";
-  var KEY = "lv2", TTL = 60 * 60 * 1000;
+  var KEY = "lv3", TTL = 60 * 60 * 1000;
   var els = document.querySelectorAll("[data-lv]");
   if (!els.length) return;
 
@@ -37,6 +37,7 @@
       else if (k === "n") el.textContent = d.n;
       else if (k === "size" && d.size) el.textContent = d.size;
       else if (k === "date" && d.date) el.textContent = d.date;
+      else if (k === "dl" && d.url) el.setAttribute("href", d.url);
       else if (k === "count" && bakedCount) el.textContent = (bakedCount + 1) + "+";   // at least one more than when the page was built
     });
     var list = document.getElementById("rel-list");
@@ -65,6 +66,7 @@
       var d = {
         n: String(j.tag_name || "").replace(/^v/, ""),
         size: asset ? Math.round(asset.size / 1e6) : 0,
+        url: asset && /^https:\/\/github\.com\//.test(asset.browser_download_url || "") ? asset.browser_download_url : "",
         date: day.length === 3 ? day[2] + "." + day[1] + "." + day[0] : "",
         title: first.indexOf("—") > -1 ? first.split("—").slice(1).join("—").trim() : String(j.name || ""),
         t: Date.now()
