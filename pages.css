@@ -164,6 +164,10 @@
 .js .lamp-head::before { animation: glow-in 440ms var(--ease) both 160ms; }
 @keyframes flame-in { from { opacity: 0; transform: scale(0.35); } }
 @keyframes glow-in { from { opacity: 0; } }
+/* with WebGL2 the light is drawn by glow.js on this canvas and the CSS glow steps aside. glow.js sizes the canvas to the box
+   the light can reach (from the top of the section down past its end); the light fades to zero inside it, so no edge shows */
+.lamp-gl { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.pagehead.lit.gl .lamp-head::before { display: none; }
 
 /* a demo of the window you can click: the app's own layout in site tokens, so it follows the theme. Answers are written in advance */
 .lamp-s { width: auto; height: 16px; flex: none; }
