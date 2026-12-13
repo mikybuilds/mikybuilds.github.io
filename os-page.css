@@ -1,0 +1,23 @@
+/* A project's page when it is opened inside the machine (os.ts puts this into the frame): the site's header and footer go,
+   one part of the page is shown at a time, in the desktop's colours and the world's font. */
+@font-face { font-family: "Miky Dots"; font-weight: 100 900; font-display: swap; src: url("/fonts/mikydots-1.woff") format("woff"); }
+.os-page, .os-page[data-theme] { --bg: #0B111C; --bg-2: #121B2B; --surface: #142033; --line: #22324B; --line-2: #35517A; --ink: #E4EEF7; --ink-2: #A5BCD2; --ink-3: #8CA5BF; --accent: #FFCF6B; --accent-ink: #FFCF6B; --on-accent: #15100B; --frame-line: #35517A; --r-1: 0; --r-2: 0; --glow-c: transparent; --glow-b: transparent; --gut: clamp(18px, 4vw, 40px);
+  --font-display: "Miky Dots", sans-serif; color-scheme: dark; scrollbar-color: #35517A #0B111C; scroll-padding-top: 0; overscroll-behavior: contain; }
+.os-page body { background: var(--bg); }
+.os-page :is(.site-head, .site-foot, .skip, .lang-hint, .crumb, .lamp-gl, .top-btn) { display: none !important; }
+.os-page main > section { display: none; }
+.os-page main > section.os-on { display: block; animation: os-sec 0.24s steps(6); }
+@keyframes os-sec { from { opacity: 0; transform: translateY(14px); } }
+.os-page main > section { padding: 28px 0 40px !important; border: 0 !important; margin: 0 !important; }
+.os-page .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.os-page [data-r] { opacity: 1 !important; transform: none !important; transition: none !important; }
+.os-page .scrub.on { height: auto; } .os-page .scrub.on .scrub-pin { position: static; } .os-page .scrub.on .w2 { opacity: 1; color: inherit; }
+.os-page .display { font-size: clamp(52px, 8vw, 84px); line-height: 0.9; color: #FFF1C9; }
+.os-page .h2 { color: #FFF1C9; }
+.os-page :is(.label, .meta, .facts dt) { font: 500 21px/1.15 var(--font-display); letter-spacing: 0; text-transform: none; }
+.os-page .facts dd { font: 500 25px/1.15 var(--font-display); }
+.os-page .lead { max-width: 56ch; }
+.os-page .btn { border-radius: 0; background: #FFCF6B; border-color: #FFCF6B; color: #15100B; font: 600 24px/1 var(--font-display); min-height: 48px; }
+.os-page .more { font: 500 23px/1.1 var(--font-display); }
+.os-page .h3 { font: 600 27px/1.1 var(--font-display); letter-spacing: 0; color: #FFCF6B; }
+.os-page .tabs button { font: 500 23px/1 var(--font-display); }

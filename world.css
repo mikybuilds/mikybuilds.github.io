@@ -1,0 +1,353 @@
+/* The home page world "Lanterna nel buio" (DESIGN_RULES 13): a film on still water, in the look of a retro game. Loaded only on pages with the world (now /lab/).
+   The picture is the WebGL scene behind; the great words stand in it, the rest is set
+   over the picture like the titles of a film, without plates. No gradients and no blur here. */
+
+/* the world's font: Handjet's letters traced dot by dot into plain squares (SIL OFL 1.1). Handjet builds every letter from
+   dozens of parts, and laying a page of it out stops the browser for a second; its zero has a bar and reads as an eight */
+@font-face { font-family: "Miky Dots"; font-weight: 100 900; font-display: swap; src: url("/fonts/mikydots-1.woff") format("woff"); }
+[data-page="world"] { --font-display: "Miky Dots", "Handjet alt", var(--font-sans); }
+/* ---------- night: the world is dark whatever the theme; the page after dawn goes back to the visitor's theme ---------- */
+.world, .w-hud, .w-pre, .w-menu, .w-skip, .w-tip, html.js .w-formbox,
+html:not(.w-out) [data-page="world"] .site-head, html:not(.w-out) [data-page="world"] .lang-hint {
+  --bg: #15100B; --bg-2: #1E160E; --surface: #2A1B0C;
+  --line: #3A2A18; --line-2: #7D5520;
+  --ink: #F3E6C8; --ink-2: #C4AB7C; --ink-3: #A08A62;
+  --accent: #FFCF6B; --accent-ink: #FFCF6B; --edge: #B98632; --on-accent: #14161B;
+  --focus: 0 0 0 2px #0A0C10, 0 0 0 4px #E8EAEE;
+  color-scheme: dark;
+  color: var(--ink);
+}
+[data-page="world"] { background: #0A0C10; }
+[data-page="world"] main { position: relative; }
+
+/* the header floats over the scene; it turns back into the normal one once the day has come */
+[data-page="world"] .site-head { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; transition: background-color var(--t-slow), border-color var(--t-slow); }
+.w-out [data-page="world"] .site-head, .w-off [data-page="world"] .site-head, .w-still [data-page="world"] .site-head, html:not(.js) [data-page="world"] .site-head { background: var(--bg); border-bottom-color: var(--line); }
+[data-page="world"] .lang-hint { position: fixed; z-index: 31; left: 0; right: 0; top: 60px; }
+/* the language hint stands at the gate only; the stop and the clock step down under it */
+.w-gone:not(.w-off) [data-page="world"] .lang-hint { visibility: hidden; }
+html:not(.w-gone) body:has(.lang-hint:not([hidden])) .w-hud { margin-top: 41px; }
+/* the walk has its own menu of stops: the site's links give it room on narrower screens */
+@media (max-width: 1100px) { [data-page="world"] .site-nav { display: none; } [data-page="world"] .tools { margin-left: auto; } }
+.w-tool { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.w-tool:hover { color: var(--ink); }
+/* both words are kept in width, so the header does not move when the sound is switched */
+#w-sound { display: inline-grid; align-content: center; justify-items: start; }
+#w-sound::before, #w-sound::after { content: attr(data-on); height: 0; overflow: hidden; visibility: hidden; }
+#w-sound::after { content: attr(data-off); }
+
+/* skip to the end of the walk: visible on focus only, like the site's own skip link */
+.w-skip { position: fixed; z-index: 40; left: var(--gut); top: 72px; display: inline-flex; align-items: center; min-height: 44px; opacity: 0; pointer-events: none; padding: var(--s2) var(--s3); background: var(--bg-2); color: var(--ink); font: 500 14px/1.2 var(--font-sans); border: 1px solid var(--line-2); border-radius: var(--r-1); transform: translateY(-200%); }
+.w-skip:focus { transform: none; opacity: 1; pointer-events: auto; }
+
+/* ---------- the scene ---------- */
+.w-canvas { position: fixed; inset: 0; z-index: 0; display: block; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; background: #0A0C10; image-rendering: pixelated; }
+.w-off .w-canvas { display: none; }
+
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.w-over { cursor: pointer; }
+/* ---------- the stops: in the walk they are only stretches of scroll, their words come in the boxes ---------- */
+.world { position: relative; z-index: 1; --px: 3px; }
+.w-stop { position: relative; height: calc(var(--h) * 1vh); }
+.w-projects, .w-lines { list-style: none; margin: 0; padding: 0; }
+/* headings the scene writes itself (the gate, the signposts) stay for screen readers */
+.w-scene .w-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+/* the first words: plain text until the scene has drawn its gate */
+.w-hero { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: var(--s3); padding-top: 60px; padding-bottom: 96px; }
+.w-hero .display { max-width: 13em; }
+.w-scene .w-hero { height: 1px; width: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.w-cue { position: absolute; left: 0; right: 0; top: calc(100vh - 64px); top: calc(100svh - 64px); margin: 0; text-align: center; font: 600 28px/1 var(--font-display); color: var(--ink); text-shadow: var(--px, 3px) var(--px, 3px) #0A0806; animation: w-nudge 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+.w-gone .w-cue { visibility: hidden; }
+@keyframes w-nudge { to { transform: translateY(6px); } }
+
+/* ---------- the titles of the film ---------- */
+.box { color: var(--ink); text-align: left; }
+.box > * { min-width: 0; }
+.who { margin: 0 0 var(--s3); font: 500 24px/1 var(--font-display); color: var(--accent); }
+.say { margin: 0; font: 500 clamp(27px, 2.3vw, 42px)/1.08 var(--font-display); letter-spacing: 0.01em; color: var(--ink); text-wrap: pretty; }
+.sub { margin: var(--s3) 0 0; font: 500 23px/1.2 var(--font-display); color: #D8C69C; }
+.choices { display: grid; justify-items: start; gap: 2px; margin-top: var(--s4); }
+.choices.in-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); }
+.choice { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: 500 27px/1.05 var(--font-display); color: #E3D3AC; text-align: left; text-decoration: none; }
+.choice:hover, .choice:focus-visible { color: var(--accent); }
+html.js:not(.w-off) .choices.in-row .choice:first-child { min-height: 54px; padding: 0 var(--s5); background: var(--accent); color: #15100B; font-weight: 600; transition: background-color var(--t-fast); }
+html.js:not(.w-off) .choices.in-row .choice:first-child:is(:hover, :focus-visible) { background: #FFF1C9; }
+/* a line under what can be chosen, drawn as the pointer comes */
+html.js:not(.w-off) .choice::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html.js:not(.w-off) .choices.in-row .choice:first-child::after { display: none; }
+html.js:not(.w-off) .choice:is(:hover, :focus-visible)::after { transform: none; }
+.w-code { margin: 0; overflow-x: auto; font: 400 14px/1.4 var(--font-mono); color: var(--ink-2); }
+
+/* while the scene runs: at the left, over the dark water, one at a time */
+html.js:not(.w-off) .box { position: fixed; z-index: 2; left: var(--gut); bottom: calc(clamp(28px, 6.5vh, 72px) + env(safe-area-inset-bottom, 0px)); width: min(600px, 42vw); text-shadow: 2px 2px #03060C, 0 0 2px #03060C; opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+html.js:not(.w-off) .box.on { opacity: 1; pointer-events: auto; transition: opacity 0.5s ease; }
+html.js:not(.w-off) .box .choice { text-shadow: inherit; }
+html.js:not(.w-off) .choices.in-row .choice:first-child { text-shadow: none; }
+.w-anim.js:not(.w-off) .box.on :is(.who, .sub, .choices > *) { animation: w-in 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.w-anim.js:not(.w-off) .box.on .who { animation-delay: 0.05s; }
+.w-anim.js:not(.w-off) .box.on .choices > * { animation-delay: 0.6s; } .w-anim.js:not(.w-off) .box.on .choices > *:nth-child(2) { animation-delay: 0.68s; } .w-anim.js:not(.w-off) .box.on .choices > *:nth-child(3) { animation-delay: 0.76s; } .w-anim.js:not(.w-off) .box.on .choices > *:nth-child(n + 4) { animation-delay: 0.84s; }
+@keyframes w-in { from { opacity: 0; transform: translateY(14px); } }
+/* every word comes up from behind its own line */
+.wd { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.06em 0.04em 0.1em 0; margin: -0.06em -0.04em -0.1em 0; }
+.wd > span { display: inline-block; transform: translateY(125%); }
+.said .wd > span { transform: none; transition: transform 1s cubic-bezier(0.16, 0.84, 0.24, 1) calc(0.12s + var(--i) * 0.032s); }
+.w-off .wd > span { transform: none; }
+/* a project's name stands in the water behind it: here only for screen readers */
+.w-scene:not(.w-off) .w-name, .w-scene:not(.w-off) #w-alba .who, .w-off .w-of, html:not(.js) .w-of { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.face { display: none; }
+/* "who I am": four great lines in one place */
+html.js:not(.w-off) #w-chi .box { width: min(820px, 50vw); }
+#w-chi .say { font-size: clamp(34px, 4.1vw, 76px); line-height: 1; text-wrap: balance; }
+html.js:not(.w-off) .w-lines { display: grid; align-items: end; }
+.w-anim.js:not(.w-off) .w-lines li { grid-area: 1 / 1; opacity: 0; transition: opacity 0.4s ease; }
+.w-anim.js:not(.w-off) .w-lines li.on { opacity: 1; transition-delay: 0.2s; }
+html.js:not(.w-off) #w-sentiero .who { font-size: clamp(38px, 4vw, 72px); line-height: 0.96; color: var(--ink); }
+html.js:not(.w-off) #w-sentiero .box { width: min(560px, 38vw); }
+/* Lanterna's window: the app's own look (its dark tile, amber, a bubble for what one asks). While the scene runs, asks.ts lays
+   it onto the screen that stands over the water and gives it its size (--cw, --ch) and its letters' size (--fs) */
+#w-chiedi .w-chat { --c-bg: #0B0E17; --c-bar: #111624; --c-line: #232B42; --c-me: #1A2034; --c-ink: #E7EAF0; --c-ink2: #9AA3B8; --c-amber: #F5B544; color: var(--c-ink); }
+.w-chat-bar { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.6em 1.1em; background: var(--c-bar); border-bottom: 1px solid var(--c-line); }
+.w-chat-name { display: flex; align-items: center; gap: 0.5em; margin: 0; font: 600 0.95em/1 var(--font-sans); letter-spacing: -0.005em; color: var(--c-ink); }
+.w-chat .lamp-s { width: auto; height: 1.35em; flex: none; }
+.w-chat-tag { margin: 0; padding: 0.3em 0.65em; border: 1px solid #5A4620; border-radius: 999px; font: 500 0.7em/1 var(--font-sans); color: var(--c-amber); text-transform: uppercase; letter-spacing: 0.06em; }
+.w-chat-log { position: relative; display: flex; flex-direction: column; gap: 0.85em; min-height: 0; padding: 1em 1.15em; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--c-line) transparent; }
+.w-turns { display: contents; }
+.w-turn { display: flex; flex-direction: column; gap: 0.6em; }
+.w-turn[hidden] { display: none; }
+#w-chiedi .w-chat .say, .w-msg { margin: 0; font: 400 1em/1.5 var(--font-sans); letter-spacing: 0; color: var(--c-ink); text-wrap: pretty; }
+div.w-bot { display: grid; gap: 0.6em; max-width: 94%; }
+.w-me { align-self: flex-end; max-width: 78%; padding: 0.55em 0.9em; background: var(--c-me); border: 1px solid var(--c-line); border-radius: 1em 1em 0.3em 1em; }
+.w-did { font-size: 0.8em; color: var(--c-ink2); }
+.w-did span { margin-right: 0.4em; padding: 0.2em 0.55em; border-radius: 0.4em; background: #241C0C; color: var(--c-amber); }
+#w-chiedi .w-code { margin: 0; padding: 0.7em 0.9em; overflow-x: auto; background: #0F1320; border: 1px solid var(--c-line); border-radius: 0.55em; font: 400 0.8em/1.45 var(--font-mono); color: #D9DEEA; }
+#w-chiedi .w-diff .dh { color: #8A93A8; }
+#w-chiedi .w-diff .da { color: #7FD08A; background: rgba(127, 208, 138, 0.1); }
+#w-chiedi .w-diff .dd { color: #F08A8A; background: rgba(240, 138, 138, 0.1); }
+.w-dots { display: none; gap: 0.3em; margin: 0; padding: 0.3em 0; }
+.w-dots span { width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--c-ink2); animation: w-dot 1s ease-in-out infinite; }
+.w-dots span:nth-child(2) { animation-delay: 0.15s; } .w-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes w-dot { 50% { opacity: 0.25; transform: translateY(-0.2em); } }
+.w-turn.wait .w-dots { display: flex; }
+.w-turn.wait :is(.w-bot, .w-did) { display: none; }
+.w-chat-foot { padding: 0.75em 1.15em 0.8em; border-top: 1px solid var(--c-line); background: var(--c-bar); }
+.w-ask-q { display: flex; flex-wrap: wrap; gap: 0.45em; }
+.w-chip { min-height: 2.3em; padding: 0.4em 0.85em; border: 1px solid var(--c-line); border-radius: 1.2em; background: #151B2C; font: 500 0.8em/1.3 var(--font-sans); color: var(--c-ink); text-align: left; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.w-chip:hover, .w-chip:focus-visible { border-color: var(--c-amber); background: #1E2436; }
+.w-chat-cap { margin: 0.65em 0 0; font: 400 0.72em/1.35 var(--font-sans); color: var(--c-ink2); }
+.w-chat-cap a { color: var(--c-amber); text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+.w-chat-cap a::after { content: " →"; }
+html.js:not(.w-off) #w-chiedi .box.w-chat { position: fixed; left: 0; top: 0; right: auto; bottom: auto; width: var(--cw, 600px); height: var(--ch, 400px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--c-bg); font-size: var(--fs, 17px); text-shadow: none; transform-origin: 0 0; }
+html.js:not(.w-off) #w-chiedi .w-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+/* on a phone the questions are one row to swipe (the next one peeks in), so the answer keeps most of the window */
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-ask-q { flex-wrap: nowrap; gap: 0.4em; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -0.2em; padding: 0 0.2em; }
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-ask-q::-webkit-scrollbar { display: none; }
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-chip { flex: 0 0 74%; min-height: 3.6em; scroll-snap-align: start; }
+
+/* ---------- the commit trail: the list of days, the label over the lit firefly ---------- */
+.w-hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .w-hint-mouse { display: none; } .w-hint-touch { display: inline; } }
+.w-still .w-trail-hint, .w-off .w-trail-hint { display: none; }
+/* closed, the list is still there for screen readers (and out of the Tab order) */
+.w-days { list-style: none; margin: 0; padding: 0; max-height: min(26vh, 220px); overflow: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); scrollbar-width: thin; scrollbar-color: var(--line-2) var(--bg); }
+.w-days button { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 0 var(--s1); text-align: left; font: 500 22px/1.1 var(--font-display); color: var(--ink-2); }
+.w-days button:hover, .w-days button:focus-visible { color: var(--accent); background: var(--bg-2); }
+.w-days-home { grid-column: 1 / -1; padding: var(--s1); font: 500 22px/1.1 var(--font-display); color: var(--ink-3); }
+.w-trail-list:not(.open) .w-days { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.w-tip { position: fixed; z-index: 2; left: 0; top: 0; margin: 0; max-width: min(22em, calc(100vw - 24px)); padding: 6px 12px; background: var(--bg); color: var(--ink); font: 500 24px/1.1 var(--font-display); letter-spacing: 0; pointer-events: none; will-change: transform; box-shadow: 0 -3px var(--line-2), 0 3px var(--line-2), -3px 0 var(--line-2), 3px 0 var(--line-2); }
+.w-tip.two .w-tip-b { display: block; margin-top: 2px; color: var(--ink-2); }
+.w-tip:not(.two) .w-tip-b { display: none; }
+.w-off .w-tip { display: none; }
+
+/* ---------- HUD: the stop and the clock, under the header ---------- */
+.w-hud { position: fixed; z-index: 2; inset: 60px 0 auto; display: flex; justify-content: space-between; align-items: flex-start; padding: var(--s3) var(--gut) 0; pointer-events: none; transition: opacity var(--t-slow); color: var(--ink); background: transparent; text-shadow: 2px 2px #0A0806; }
+.w-hud-out .w-hud, html:not(.w-scene) .w-hud { opacity: 0; }
+.w-off .w-hud { display: none; }
+.w-hud .meta { margin: 0; font: 600 26px/1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.w-chap-no { color: var(--accent); }
+.w-dashes { display: flex; gap: 4px; margin-top: 2px; pointer-events: auto; }
+.w-dashes a { display: block; width: 20px; height: 24px; position: relative; }
+.w-dashes a::before { content: ""; position: absolute; left: 0; right: 2px; top: 8px; height: 6px; background: #2A1B0C; border: 1px solid #7D5520; }
+.w-dashes a.on::before { background: #FFCF6B; border-color: #FFCF6B; }
+.w-clock { text-align: right; }
+.w-time { margin: 0; display: flex; align-items: baseline; justify-content: flex-end; gap: var(--s2); font: 600 30px/1 var(--font-display); }
+.w-city { font: 600 26px/1 var(--font-display); color: var(--ink); }
+.w-digits { display: inline-flex; color: var(--accent); }
+.w-d { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+.w-col { display: flex; flex-direction: column; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.w-col span { display: block; height: 1em; line-height: 1; }
+.w-hud .w-zone { margin-top: 2px; font-size: 23px; }
+/* by day the words are white, on their own shadow */
+html.w-day.js:not(.w-off) #w-alba :is(.say, .choice:nth-child(n + 2)) { color: #FFF8E4; text-shadow: 2px 2px #7A2F3E, 0 0 2px #7A2F3E; }
+html.w-day:not(.w-out, .w-off, .w-still) [data-page="world"] .site-head { text-shadow: 1px 1px #6A2635, 0 0 3px #6A2635; --ink-2: #FFF1D6; --ink-3: #FFF1D6; color: #FFF8E4; }
+html.w-day .w-hud { text-shadow: 2px 2px #7A2F3E; } html.w-day .w-hud :is(.w-digits, .w-chap-no) { color: #FFF1C9; }
+
+/* ---------- what was found ---------- */
+.w-hud .w-sparks { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 23px; opacity: 0; }
+.w-gone .w-hud .w-sparks { opacity: 1; }
+.w-sparks b { font-weight: 500; } .w-all .w-sparks b { color: var(--accent); }
+.w-sparks i { width: 14px; height: 14px; background: var(--accent); clip-path: polygon(43% 0, 57% 0, 57% 29%, 71% 29%, 71% 43%, 100% 43%, 100% 57%, 71% 57%, 71% 71%, 57% 71%, 57% 100%, 43% 100%, 43% 71%, 29% 71%, 29% 57%, 0 57%, 0 43%, 29% 43%, 29% 29%, 43% 29%); }
+.w-toast { position: fixed; z-index: 3; left: 50%; top: 128px; margin: 0; max-width: min(30em, calc(100vw - 48px)); padding: 10px 16px; background: #15100B; color: #F3E6C8; font: 500 25px/1.1 var(--font-display); text-align: center; text-wrap: balance; opacity: 0; transform: translate(-50%, -14px); pointer-events: none; transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 -3px #B98632, 0 3px #7D5520, -3px 0 #B98632, 3px 0 #7D5520; }
+.w-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.w-off .w-toast, html:not(.js) .w-toast { display: none; }
+/* while one goes into a screen, and inside it, the words are out of the way */
+.w-dive :is(.w-hud, .w-tip, .w-toast), html.js.w-dive:not(.w-off) .box, .w-dive .site-head { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
+/* they leave one after another: the words to the left, the stop and the clock upwards; and come back the same way */
+.w-scene .w-hud, .w-scene [data-page="world"] .site-head { transition: opacity 0.6s ease 0.25s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s, visibility 0s; }
+.w-dive .w-hud, .w-dive [data-page="world"] .site-head { transform: translateY(-46px); transition: opacity 0.6s ease 0.1s, transform 0.75s cubic-bezier(0.4, 0, 0.6, 0.6), visibility 0s 0.8s; }
+html.js.w-dive:not(.w-off) .box { transition: opacity 0.35s ease 0.7s, visibility 0s 1.1s; }
+html.js:not(.w-off) #w-progetti .box :is(.who, .box-in > *) { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease; }
+html.js.w-dive:not(.w-off) #w-progetti .box.on :is(.who, .box-in > *) { opacity: 0; transform: translateX(-90px); animation: none; transition: transform 0.75s cubic-bezier(0.4, 0, 0.6, 0.6), opacity 0.6s ease 0.1s; }
+html.js.w-dive:not(.w-off) #w-progetti .box.on .box-in > .sub { transition-delay: 0.08s, 0.18s; } html.js.w-dive:not(.w-off) #w-progetti .box.on .box-in > .choices { transition-delay: 0.16s, 0.26s; }
+@media (pointer: coarse) { .w-dive body { overflow: hidden; } }
+
+/* ---------- preloader: the lamp lights up as the scene loads ---------- */
+/* ---------- loading screen: a pixel lantern lights up as the world is made, a bar of cells, the percent and what is being made ---------- */
+.w-pre { position: fixed; z-index: 50; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0A0C10; transition: opacity 0.5s steps(5), visibility 0s 0.5s; }
+.w-pre-glow { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -300px 0 0 -210px; background: radial-gradient(closest-side, rgba(255, 176, 80, 0.22), rgba(255, 176, 80, 0)); opacity: var(--p, 0); pointer-events: none; }
+.w-pre-lamp { position: relative; width: 112px; height: 128px; margin-bottom: 6px; filter: drop-shadow(4px 4px 0 #000); }
+.w-pre-lamp .pb { fill: #E3A03A; }
+.w-pre-lamp .pd { fill: #9C6420; }
+.w-pre-lamp .pg { fill: #2A1D10; fill: color-mix(in srgb, #2A1D10, #B86A1E calc(var(--p, 0) * 70%)); }
+.w-pre-lamp .pf { fill: #4A2710; fill: color-mix(in srgb, #4A2710, #F08A24 calc(var(--p, 0) * 100%)); }
+.w-pre-lamp .pF { fill: #5A3014; fill: color-mix(in srgb, #5A3014, #FFF4D6 calc(var(--p, 0) * var(--p, 0) * 100%)); }
+.w-pre-n { position: relative; margin: 0; min-width: 4ch; text-align: center; font: 600 46px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--ink); text-shadow: 3px 3px 0 #000; }
+.w-pre-bar { position: relative; box-sizing: content-box; width: 237px; height: 14px; padding: 3px; border: 3px solid #E3A03A; box-shadow: 3px 3px 0 #000; }
+.w-pre-bar i { display: block; height: 100%; width: calc(var(--n, 0) * 12px - 3px); max-width: 100%; background: repeating-linear-gradient(90deg, #FFCF6B 0 9px, transparent 9px 12px); }
+.w-pre-say { position: relative; margin: 4px 0 0; min-height: 1em; font: 500 13px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.w-pre-say b { display: inline-block; width: 0.6em; height: 1em; margin-left: 0.35em; vertical-align: -0.15em; background: var(--ink-2); animation: w-blink 1s steps(1) infinite; }
+@keyframes w-blink { 50% { opacity: 0; } }
+.w-in .w-pre { opacity: 0; visibility: hidden; }
+.w-off .w-pre, html:not(.js) .w-pre { display: none; }
+
+/* ---------- menu of the stops ---------- */
+.w-menu { position: fixed; z-index: 45; inset: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
+.w-menu[hidden] { display: none; }
+.w-menu-top { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.w-menu-list { list-style: none; margin: var(--s7) 0 0; padding: 0; }
+.w-menu-list li { border-top: 1px solid var(--line); }
+.w-menu-list li:last-child { border-bottom: 1px solid var(--line); }
+.w-menu-list a { display: flex; align-items: baseline; gap: var(--s4); padding: var(--s4) 0; color: var(--ink); text-decoration: none; }
+.w-menu-list a { position: relative; transition: none; }
+.w-menu-list a:is(:hover, :focus-visible), .w-menu-list a:is(:hover, :focus-visible) .meta { color: var(--accent); }
+.w-menu .meta { font: 500 23px/1.1 var(--font-display); letter-spacing: 0; text-transform: none; }
+.w-menu-more { display: flex; flex-wrap: wrap; gap: var(--s5) var(--s8); margin: var(--s7) 0; }
+.w-menu-more ul { list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.w-menu-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 17px; }
+.w-menu-more a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.w-menu-on body { overflow: hidden; }
+
+/* ---------- the dawn's form: one more box of the game over a flat shade ---------- */
+.w-formdlg { position: fixed; z-index: 46; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding: var(--s7) var(--gut); overflow-y: auto; overscroll-behavior: contain; background: var(--scrim); }
+.w-formdlg[hidden] { display: none; }
+.w-formbox { width: 100%; max-width: 680px; margin: auto 0; padding: var(--s6); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-2); }
+.w-form-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s4); margin-bottom: var(--s6); }
+.w-form-top .h2 { margin-top: var(--s2); }
+#w-form-f { display: grid; gap: var(--s5); }
+.w-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: start; }
+.w-opts { margin: 0; padding: 0; border: 0; min-width: 0; }
+.w-opts legend { padding: 0; margin-bottom: var(--s2); }
+.w-opts > div { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.w-opt { position: relative; }
+.w-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.w-opt span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line-2); border-radius: var(--r-1); font: 500 14px/1.25 var(--font-sans); color: var(--ink-2); cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast); }
+.w-opt:hover span { color: var(--ink); border-color: var(--ink-3); }
+.w-opt input:checked + span { color: var(--ink); border-color: var(--accent); background: var(--bg-2); }
+.w-opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+#w-form-f .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+#w-form-f .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); }
+.js .w-formbox { --px: 3px; --r-1: 0; --r-2: 0; border: 0; max-width: 720px;
+  box-shadow: 0 calc(var(--px) * -1) var(--bg), 0 var(--px) var(--bg), calc(var(--px) * -1) 0 var(--bg), var(--px) 0 var(--bg), 0 calc(var(--px) * -2) var(--edge), 0 calc(var(--px) * 2) var(--line-2), calc(var(--px) * -2) 0 var(--edge), calc(var(--px) * 2) 0 var(--line-2); }
+.js .w-form-top .h2 { margin: 0; color: var(--accent); }
+.js .w-formbox :is(.label, legend) { font: 500 23px/1.1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.js .w-formbox :is(input, textarea) { background: var(--bg-2); border: 2px solid var(--line-2); border-radius: 0; color: var(--ink); }
+.js .w-formbox :is(input, textarea):focus { border-color: var(--accent); }
+.js .w-opt span { border-width: 2px; font: 500 23px/1 var(--font-display); }
+.js .w-opt input:checked + span { color: var(--bg); background: var(--edge); border-color: var(--edge); }
+.js .w-formbox .btn { border-radius: 0; background: var(--accent); border-color: var(--accent); color: #15100B; font: 600 26px/1 var(--font-display); }
+.js .w-formbox #w-form-close { font: 500 23px/1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.w-dlg-on body { overflow: hidden; }
+/* without JS the form is simply part of the page, and it posts to Web3Forms the ordinary way */
+html:not(.js) .w-formdlg[hidden] { display: block; position: static; background: none; padding: var(--s7) var(--gut); }
+html:not(.js) #w-form-open, html:not(.js) #w-form-close { display: none; }
+@media (max-width: 560px) { .w-grid2 { grid-template-columns: 1fr; } .w-formbox { padding: var(--s5) var(--s4); } .w-formdlg { padding: var(--s4) var(--s3); } }
+
+/* ---------- after dawn: the page goes on in the visitor's own theme ---------- */
+.w-after { position: relative; z-index: 3; background: var(--bg); padding-top: var(--s9); padding-bottom: var(--s9); }
+.w-after::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--bg); }
+.w-sign { font: 600 clamp(96px, 18vw, 224px)/0.95 var(--font-display); color: var(--ink); }
+.w-sign + .meta { margin-top: var(--s5); }
+.w-after .meta + .meta { margin-top: var(--s2); }
+.w-after .meta a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+[data-page="world"] .site-foot { position: relative; z-index: 3; background: var(--bg); }
+
+/* ---------- smooth scroll (Lenis) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- no scene (no WebGL, Save-Data, low memory, or too slow) or no script: a calm dark page ---------- */
+:is(.w-off, html:not(.js)) .w-stop { height: auto; max-width: var(--wrap, 1120px); margin: 0 auto; padding: var(--s7) var(--gut); }
+:is(.w-off, html:not(.js)) .w-hero { position: static; height: auto; padding: calc(60px + var(--s6)) 0 var(--s5); }
+:is(.w-off, html:not(.js)) .world { background: #0A0C10; }
+:is(.w-off, html:not(.js)) .box { background: none; display: grid; gap: var(--s4); justify-items: start; }
+:is(.w-off, html:not(.js)) .who { color: var(--accent); background: none; font-size: 40px; }
+:is(.w-off, html:not(.js)) .say { font: 400 19px/1.55 var(--font-sans); letter-spacing: -0.006em; max-width: 60ch; }
+:is(.w-off, html:not(.js)) .sub { font: 400 15px/1.5 var(--font-sans); }
+:is(.w-off, html:not(.js)) .face, :is(.w-off, html:not(.js)) .w-cue, :is(.w-off, html:not(.js)) [data-next] { display: none; }
+:is(.w-off, html:not(.js)) .choice { padding-left: 0; font: 500 17px/1.3 var(--font-sans); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+:is(.w-off, html:not(.js)) .choice[aria-pressed="true"] { text-decoration-color: var(--accent); }
+:is(.w-off, html:not(.js)) .w-projects li + li { margin-top: var(--s7); }
+:is(.w-off, html:not(.js)) .w-lines li + li { margin-top: var(--s3); }
+:is(.w-off, html:not(.js)) .w-h { margin: 0 0 var(--s4); font: 600 40px/1 var(--font-display); color: var(--accent); }
+html:not(.js) .w-hud, html:not(.js) .w-tool, #w-sound[hidden] { display: none; }
+/* without the scene the window is a plain block, the whole talk written out */
+:is(.w-off, html:not(.js)) #w-chiedi .w-chat { display: block; max-width: 680px; background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 12px; overflow: hidden; font-size: 17px; }
+:is(.w-off, html:not(.js)) #w-chiedi .w-turn[hidden] { display: flex; }
+:is(.w-off, html:not(.js)) #w-chiedi :is(.w-ask-q, .w-dots, .w-hello) { display: none; }
+:is(.w-off, html:not(.js)) #w-chiedi .w-chat > * { width: auto; justify-self: stretch; }
+:is(.w-off, html:not(.js)) #w-chiedi .w-chat-cap { margin: 0; }
+
+/* ---------- reduced motion: still frames ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .w-pre-say b { animation: none; }
+  .w-col, .w-pre, .w-hud, [data-page="world"] .site-head, html.js:not(.w-off) .box { transition: none; }
+  html.js:not(.w-off) .w-lines .say { font-size: 27px; }
+  .w-cue { animation: none; }
+  html.js:not(.w-off) .w-lines li + li { margin-top: 2px; }
+}
+.w-still .w-lines .say { font-size: 25px; }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .world { --px: 2px; }
+  html.js:not(.w-off) :is(.box, #w-chi .box, #w-sentiero .box) { left: var(--gut); right: var(--gut); width: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+  .who { font-size: 21px; margin-bottom: var(--s2); }
+  .sub { margin-top: var(--s2); } .choices { margin-top: var(--s3); }
+  #w-chi .say { font-size: clamp(34px, 10.4vw, 46px); }
+  .say { font-size: 24px; }
+  .w-still .w-lines .say { font-size: 21px; }
+  .sub { font-size: 20px; }
+  .choice { font-size: 24px; }
+  .choices.in-row { gap: 0 var(--s5); }
+  .w-hud .meta, .w-city { font-size: 23px; }
+  .w-time { font-size: 26px; }
+  .w-hud .w-zone { font-size: 20px; }
+  .w-days { grid-template-columns: 1fr; max-height: 26vh; }
+  .w-days button { min-height: 44px; }
+  .w-code { font-size: 12.5px; }
+  [data-page="world"] .site-head .theme-btn { display: none; }
+}
+@media (max-width: 359px) { .w-city { display: none; } }
+/* a phone on its side: the box is low and wide, its picture goes */
+@media (orientation: landscape) and (max-height: 500px) {
+  .world { --px: 2px; }
+  html.js:not(.w-off) :is(.box, #w-chi .box, #w-sentiero .box) { width: 46vw; right: auto; bottom: 14px; }
+  #w-chi .say { font-size: 34px; }
+  .say { font-size: 21px; } .who { font-size: 21px; } .sub { font-size: 18px; margin-top: 2px; }
+  .choice { font-size: 21px; min-height: 40px; }
+  .choices { margin-top: 0; }
+  .w-hud { padding-top: 4px; }
+  .w-dashes, .w-hud .w-zone, .w-cue { display: none; }
+  .w-days { max-height: 30vh; }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites for local shops — a bot that builds showcase sites</title>
+  <meta name="description" content="A bot by Mykhailo Zhupanov that finds businesses without a website, builds one and prepares a QR kit to bring in person.">
+  <meta name="author" content="Mykhailo Zhupanov (Михайло Жупанов)">
+  <meta name="theme-color" content="#F3F4F6">
+  <link rel="canonical" href="https://mikybuilds.github.io/en/projects/sites/">
+  <link rel="alternate" hreflang="it" href="https://mikybuilds.github.io/projects/sites/"><link rel="alternate" hreflang="en" href="https://mikybuilds.github.io/en/projects/sites/"><link rel="alternate" hreflang="uk" href="https://mikybuilds.github.io/uk/projects/sites/">
+  <link rel="alternate" hreflang="x-default" href="https://mikybuilds.github.io/projects/sites/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Websites for local shops","url":"https://mikybuilds.github.io/en/projects/sites/","description":"A bot that finds businesses without a website, builds one and prepares a printable QR kit.","author":{"@type":"Person","name":"Mykhailo Zhupanov","alternateName":["Mikhail Zhupanov","Misha Zhupanov","Zhupanov Mykhailo","Михайло Жупанов","Міша Жупанов","Миша Жупанов","Жупанов Михайло","mikybuilds"],"url":"https://mikybuilds.github.io/"},"inLanguage":"en"}</script>
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Websites for local shops — a bot that builds showcase sites">
+  <meta property="og:description" content="A bot by Mykhailo Zhupanov that finds businesses without a website, builds one and prepares a QR kit to bring in person.">
+  <meta property="og:image" content="https://mikybuilds.github.io/assets/og.png">
+  <meta property="og:url" content="https://mikybuilds.github.io/en/projects/sites/">
+  <meta property="og:site_name" content="Mykhailo Zhupanov">
+  <meta property="og:locale" content="en_US">
+  <link rel="me" href="https://github.com/mikybuilds">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/lab/s/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Handjet:wght@500;600&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lab/s/tokens.css?v=58">
+  <link rel="stylesheet" href="/lab/s/base.css?v=58">
+  <link rel="stylesheet" href="/lab/s/components.css?v=58">
+  <link rel="stylesheet" href="/lab/s/pages.css?v=58">
+  <script src="/lv.js?v=4" defer></script>
+  <script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t)d.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body data-page="project">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M4 15h9" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="18.5" cy="15" r="1.9" fill="#2B59FF"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h.5A2.5 2.5 0 0 1 5 13.5z" stroke="#ECEFF4" stroke-width="1.75" stroke-linejoin="round" fill="none"/><circle cx="15.5" cy="9.8" r="1.5" fill="#2B59FF"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M19.500 4.500v4h-4" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" stroke="#3FB984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="#8C95A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.800l1.400-2h4.600l1.400 2h1.800A2.500 2.500 0 0 1 20 8.500v8A2.500 2.500 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500z" stroke="#ECEFF4" stroke-width="1.75" stroke-linejoin="round" fill="none"/><circle cx="12" cy="12.500" r="3" stroke="#ECEFF4" stroke-width="1.75" fill="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M16 16l4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-class" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="11.500" rx="2" stroke="#ECEFF4" stroke-width="1.75" fill="none"/><path d="M8 20l2.500-4M16 20l-2.500-4" stroke="#ECEFF4" stroke-width="1.75" stroke-linecap="round" fill="none"/><circle cx="16.500" cy="10" r="1.700" fill="#2B59FF"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 21 21"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h2v1h-2zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM0 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM14 9h2v1h-2zM17 9h4v1h-4zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h2v1h-2zM12 10h3v1h-3zM17 10h4v1h-4zM2 11h4v1h-4zM12 11h1v1h-1zM17 11h3v1h-3zM0 12h11v1h-11zM13 12h5v1h-5zM20 12h1v1h-1zM9 13h4v1h-4zM14 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM0 14h7v1h-7zM12 14h3v1h-3zM18 14h2v1h-2zM0 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h5v1h-5zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h5v1h-5zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM16 17h2v1h-2zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM9 18h2v1h-2zM13 18h3v1h-3zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM0 20h7v1h-7zM8 20h3v1h-3zM12 20h3v1h-3zM16 20h2v1h-2zM20 20h1v1h-1z" fill="#0b0d12"/></symbol>
+  </svg>
+<div class="lang-hint" hidden><p class="wrap" data-for="it" lang="it" hidden><a href="/projects/sites/" hreflang="it">Versione italiana →</a><button type="button" class="lang-hint-x" aria-label="Chiudi">×</button></p><p class="wrap" data-for="uk" lang="uk" hidden><a href="/uk/projects/sites/" hreflang="uk">Українська версія →</a><button type="button" class="lang-hint-x" aria-label="Закрити">×</button></p></div>
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="/en/">Mykhailo</a>
+    <nav class="site-nav" aria-label="Menu">
+      <a href="/en/#projects" data-sec="projects" data-i18n="nav.projects">Projects</a>
+      <a class="hide-m" href="/en/#about" data-sec="about" data-i18n="nav.about">About</a>
+      <a class="hide-s" href="/en/#services" data-sec="services" data-i18n="nav.services">Services</a>
+      <a href="/en/#contact" data-sec="contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language"><a href="/projects/sites/" hreflang="it" lang="it" aria-label="IT — Italiano">IT</a><span aria-hidden="true">·</span><a href="/en/projects/sites/" hreflang="en" lang="en" aria-label="EN — English" aria-current="page">EN</a><span aria-hidden="true">·</span><a href="/uk/projects/sites/" hreflang="uk" lang="uk" aria-label="UA — Українська">UA</a></div>
+      <button id="theme" class="theme-btn" type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path class="half" d="M12 4a8 8 0 0 1 0 16z"></path></svg><span class="t-label">Dark</span></button>
+    </div>
+  </div></header>
+
+  <main id="main">
+
+
+    <section class="pagehead"><div class="wrap"><div class="split">
+      <div class="split-main">
+        <a class="crumb label" href="/en/#projects"><span aria-hidden="true">←</span><span data-i18n="back">All projects</span></a>
+        <p class="label"><span data-i18n="s.kind">Side project</span></p>
+        <h1 class="display" style="view-transition-name:p-sites"><span data-i18n="s.h1">Websites for local shops</span></h1>
+        <p class="lead" data-i18n="s.sub">From a shop with no website to a live site, with a bot.</p>
+        <p class="body dim" data-i18n="sf6.d">I ask the bot to find a place without a website and build one: design, copy and a preview. Then I have a link and a QR code to bring in person.</p>
+        <p class="actions"><a class="btn" href="https://t.me/mikybuilds" target="_blank" rel="noopener"><span data-i18n="s.cta">Want a site for your business?</span><span class="arr" aria-hidden="true">→</span></a><a class="more" href="#how"><span data-i18n="s.how">How it works</span><span class="arr" aria-hidden="true">↓</span></a></p>
+      </div>
+      <div class="split-aside"><dl class="facts"><div><dt class="label" data-i18n="s.k1">Stack</dt><dd>Python · OpenStreetMap · Netlify</dd></div><div><dt class="label" data-i18n="s.k2">Copy</dt><dd data-i18n="s.v2">Italian, only facts I give it</dd></div><div><dt class="label" data-i18n="s.k3">Publishing</dt><dd data-i18n="s.v3">Only after Confirm</dd></div><div><dt class="label" data-i18n="s.k4">Code</dt><dd data-i18n="s.v4">Private</dd></div></dl></div>
+    </div></div></section>
+    <section class="sec first" id="sample"><div class="wrap"><div class="sites-figs">
+      <figure class="figure f-sample" data-r>
+        <div class="sample"><div class="sample-bar">nome-del-locale.it</div>
+          <div class="sample-hero"><b data-i18n="sx.name">Sample Café</b><span data-i18n="sx.sub">Sample site made by the bot</span><em data-i18n="sx.cta">Call us</em></div>
+          <div class="sample-row"><i></i><i></i><i></i></div></div>
+        <figcaption class="meta"><span>Fig. 1 — </span><span data-i18n="s.fc1">A sample site, as the bot builds it.</span></figcaption>
+      </figure>
+      <figure class="figure f-kit" data-r style="--d:60ms">
+        <div class="kit"><b>Kit A4</b><small>PDF + QR</small><svg class="qr" viewBox="0 0 21 21" role="img" aria-label="QR"><use href="#i-qr"></use></svg></div>
+        <figcaption class="meta"><span>Fig. 2 — </span><span data-i18n="s.fc2">The printable kit with the QR code.</span></figcaption>
+      </figure>
+    </div></div></section>
+    <section class="sec" id="how"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="s.hh">How it works</h2><p class="lead" data-i18n="s.hl">Four steps, and the bot does them all: I check and decide.</p></div>
+      <ol class="steps four"><li data-r style="--d:0ms"><b data-i18n="s.1.t">Finds</b><span data-i18n="s.1.d">It searches OpenStreetMap for businesses in Ferrara that have no website.</span></li><li data-r style="--d:60ms"><b data-i18n="s.2.t">Builds</b><span data-i18n="s.2.d">It picks a template (café, food, hairdresser) and writes the Italian copy using only the facts I give it.</span></li><li data-r style="--d:120ms"><b data-i18n="s.3.t">Checks</b><span data-i18n="s.3.d">A filter strips any invented phone numbers, hours and prices. First of all, a preview to look at.</span></li><li data-r style="--d:180ms"><b data-i18n="s.4.t">Publishes</b><span data-i18n="s.4.d">Only after I press Confirm: the site goes live on Netlify, with an A4 PDF kit and a QR code.</span></li></ol>
+    </div></section>
+    <section class="sec" id="rules"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="s.rh">The rules I set myself</h2></div>
+      <div class="rows"><div class="row" data-r><span class="row-no meta">01</span><h3 class="h3" data-i18n="s.r1.t">No mass messages</h3><p class="row-text" data-i18n="s.r1.d">No bulk emails or DMs. The list of businesses is only for visiting them in person.</p></div><div class="row" data-r><span class="row-no meta">02</span><h3 class="h3" data-i18n="s.r2.t">Nothing made up</h3><p class="row-text" data-i18n="s.r2.d">Phone numbers, hours and prices come only from what I&#39;m told. The code throws away the rest.</p></div><div class="row" data-r><span class="row-no meta">03</span><h3 class="h3" data-i18n="s.r3.t">Published only on a click</h3><p class="row-text" data-i18n="s.r3.d">Nothing goes online by itself: the last step is always my Confirm.</p></div></div>
+      <p class="actions after" data-r><a class="btn" href="https://t.me/mikybuilds" target="_blank" rel="noopener"><span data-i18n="s.cta2">Message me on Telegram</span><span class="arr" aria-hidden="true">→</span></a></p>
+    </div></section>
+<section class="sec" id="more"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="next.title">More projects</h2></div>
+      <div class="index" data-r><a class="index-row" href="/en/projects/lanterna/"><span class="row-no meta">01</span><span class="row-title h3" style="view-transition-name:p-lanterna">Lanterna</span><span class="row-desc" data-i18n="pj.lan.d">A free AI assistant for Windows and Linux: it uses free cloud models or your own local ones. Open source, no telemetry.</span><span class="row-meta"><span class="row-k meta">Python · MIT</span><span class="row-s meta"><span><span class="dot" aria-hidden="true"></span><span data-lv="v">v1.1.11</span></span><span class="arr" aria-hidden="true">→</span></span></span></a><a class="index-row" href="/en/projects/mikycore/"><span class="row-no meta">02</span><span class="row-title h3" style="view-transition-name:p-mikycore">MikyCore</span><span class="row-desc" data-i18n="pj.mc.d">My personal assistant on Telegram: homework, grades, reminders and Subito deals, with a model that runs on my own PC.</span><span class="row-meta"><span class="row-k meta">Python · Ollama · Telegram</span><span class="row-s meta"><span data-i18n="ix.private">Private code</span><span class="arr" aria-hidden="true">→</span></span></span></a><a class="index-row" href="/en/projects/ios/"><span class="row-no meta">03</span><span class="row-title h3" style="view-transition-name:p-ios" data-i18n="pj.ios.n">MikyCore for iPhone</span><span class="row-desc" data-i18n="pj.ios.d">The bot&#39;s native app: chat, your day, grades, Classroom and Home Screen widgets.</span><span class="row-meta"><span class="row-k meta">Swift · SwiftUI · WidgetKit</span><span class="row-s meta"><span data-i18n="ix.private">Private code</span><span class="arr" aria-hidden="true">→</span></span></span></a></div>
+    </div></section>
+<section class="sec" id="contact"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="ct.title">Contact</h2><p class="lead" data-i18n="ct.lead">Message me on Telegram: I usually reply the same day.</p></div>
+      <div class="contact-list" data-r><a class="contact-row" href="https://t.me/mikybuilds" target="_blank" rel="me noopener"><span class="h3">Telegram</span><span class="meta">@mikybuilds</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="https://github.com/mikybuilds" target="_blank" rel="me noopener"><span class="h3">GitHub</span><span class="meta">mikybuilds</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="https://www.linkedin.com/in/mykhailo-zhupanov/" target="_blank" rel="me noopener"><span class="h3">LinkedIn</span><span class="meta">mykhailo-zhupanov</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="https://www.instagram.com/mishh9ar/" target="_blank" rel="me noopener"><span class="h3">Instagram</span><span class="meta">@mishh9ar</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="/en/cv/"><span class="h3" data-i18n="cv.row">CV</span><span class="meta" data-i18n="cv.rowm">one page, printable</span><span class="arr" aria-hidden="true">→</span></a></div>
+    </div></section>
+
+  </main>
+<footer class="site-foot"><div class="wrap">
+    <p class="small dim"><span data-i18n="foot">A static site in HTML, CSS and JavaScript, built with Astro.</span> © <span id="year">2026</span> Mykhailo Zhupanov <span lang="uk">(Михайло Жупанов · Міша Жупанов)</span></p>
+    <a class="small" href="#main" data-i18n="totop">Back to top</a>
+  </div></footer>
+  <script src="/lab/s/site.js?v=58"></script>
+</body>
+</html>

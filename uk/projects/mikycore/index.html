@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MikyCore — мій особистий асистент у Telegram</title>
+  <meta name="description" content="MikyCore — особистий асистент Михайла Жупанова: Telegram-бот із ШІ-моделлю, яка працює на його ПК. Домашні завдання, оцінки, нагадування й вигідні оголошення на Subito.">
+  <meta name="author" content="Mykhailo Zhupanov (Михайло Жупанов)">
+  <meta name="theme-color" content="#F3F4F6">
+  <link rel="canonical" href="https://mikybuilds.github.io/uk/projects/mikycore/">
+  <link rel="alternate" hreflang="it" href="https://mikybuilds.github.io/projects/mikycore/"><link rel="alternate" hreflang="en" href="https://mikybuilds.github.io/en/projects/mikycore/"><link rel="alternate" hreflang="uk" href="https://mikybuilds.github.io/uk/projects/mikycore/">
+  <link rel="alternate" hreflang="x-default" href="https://mikybuilds.github.io/projects/mikycore/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"MikyCore","url":"https://mikybuilds.github.io/uk/projects/mikycore/","description":"Personal Telegram assistant running on a local language model.","author":{"@type":"Person","name":"Mykhailo Zhupanov","alternateName":["Mikhail Zhupanov","Misha Zhupanov","Zhupanov Mykhailo","Михайло Жупанов","Міша Жупанов","Миша Жупанов","Жупанов Михайло","mikybuilds"],"url":"https://mikybuilds.github.io/"},"inLanguage":"uk"}</script>
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MikyCore — мій особистий асистент у Telegram">
+  <meta property="og:description" content="MikyCore — особистий асистент Михайла Жупанова: Telegram-бот із ШІ-моделлю, яка працює на його ПК. Домашні завдання, оцінки, нагадування й вигідні оголошення на Subito.">
+  <meta property="og:image" content="https://mikybuilds.github.io/assets/og.png">
+  <meta property="og:url" content="https://mikybuilds.github.io/uk/projects/mikycore/">
+  <meta property="og:site_name" content="Mykhailo Zhupanov">
+  <meta property="og:locale" content="uk_UA">
+  <link rel="me" href="https://github.com/mikybuilds">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/lab/s/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Handjet:wght@500;600&family=Inter:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lab/s/tokens.css?v=58">
+  <link rel="stylesheet" href="/lab/s/base.css?v=58">
+  <link rel="stylesheet" href="/lab/s/components.css?v=58">
+  <link rel="stylesheet" href="/lab/s/pages.css?v=58"><link rel="stylesheet" href="/app.css?v=58">
+  <script src="/lv.js?v=4" defer></script>
+  <script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t)d.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body data-page="project">
+  <a class="skip" href="#main" data-i18n="skip">Перейти до змісту</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M4 15h9" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="18.5" cy="15" r="1.9" fill="#2B59FF"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h.5A2.5 2.5 0 0 1 5 13.5z" stroke="#ECEFF4" stroke-width="1.75" stroke-linejoin="round" fill="none"/><circle cx="15.5" cy="9.8" r="1.5" fill="#2B59FF"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M19.500 4.500v4h-4" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" stroke="#3FB984" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="#8C95A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.800l1.400-2h4.600l1.400 2h1.800A2.500 2.500 0 0 1 20 8.500v8A2.500 2.500 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500z" stroke="#ECEFF4" stroke-width="1.75" stroke-linejoin="round" fill="none"/><circle cx="12" cy="12.500" r="3" stroke="#ECEFF4" stroke-width="1.75" fill="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#ECEFF4" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M16 16l4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-class" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="11.500" rx="2" stroke="#ECEFF4" stroke-width="1.75" fill="none"/><path d="M8 20l2.500-4M16 20l-2.500-4" stroke="#ECEFF4" stroke-width="1.75" stroke-linecap="round" fill="none"/><circle cx="16.500" cy="10" r="1.700" fill="#2B59FF"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 21 21"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h2v1h-2zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM0 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM14 9h2v1h-2zM17 9h4v1h-4zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h2v1h-2zM12 10h3v1h-3zM17 10h4v1h-4zM2 11h4v1h-4zM12 11h1v1h-1zM17 11h3v1h-3zM0 12h11v1h-11zM13 12h5v1h-5zM20 12h1v1h-1zM9 13h4v1h-4zM14 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM0 14h7v1h-7zM12 14h3v1h-3zM18 14h2v1h-2zM0 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h5v1h-5zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h5v1h-5zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM16 17h2v1h-2zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM9 18h2v1h-2zM13 18h3v1h-3zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM0 20h7v1h-7zM8 20h3v1h-3zM12 20h3v1h-3zM16 20h2v1h-2zM20 20h1v1h-1z" fill="#0b0d12"/></symbol>
+  </svg>
+<div class="lang-hint" hidden><p class="wrap" data-for="it" lang="it" hidden><a href="/projects/mikycore/" hreflang="it">Versione italiana →</a><button type="button" class="lang-hint-x" aria-label="Chiudi">×</button></p><p class="wrap" data-for="en" lang="en" hidden><a href="/en/projects/mikycore/" hreflang="en">English version →</a><button type="button" class="lang-hint-x" aria-label="Close">×</button></p></div>
+  <header class="site-head"><div class="wrap">
+    <a class="brand" href="/uk/">Mykhailo</a>
+    <nav class="site-nav" aria-label="Меню">
+      <a href="/uk/#projects" data-sec="projects" data-i18n="nav.projects">Проєкти</a>
+      <a class="hide-m" href="/uk/#about" data-sec="about" data-i18n="nav.about">Про мене</a>
+      <a class="hide-s" href="/uk/#services" data-sec="services" data-i18n="nav.services">Послуги</a>
+      <a href="/uk/#contact" data-sec="contact" data-i18n="nav.contact">Контакти</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Мова"><a href="/projects/mikycore/" hreflang="it" lang="it" aria-label="IT — Italiano">IT</a><span aria-hidden="true">·</span><a href="/en/projects/mikycore/" hreflang="en" lang="en" aria-label="EN — English">EN</a><span aria-hidden="true">·</span><a href="/uk/projects/mikycore/" hreflang="uk" lang="uk" aria-label="UA — Українська" aria-current="page">UA</a></div>
+      <button id="theme" class="theme-btn" type="button" aria-label="Темна тема"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path class="half" d="M12 4a8 8 0 0 1 0 16z"></path></svg><span class="t-label">Темна</span></button>
+    </div>
+  </div></header>
+
+  <main id="main">
+
+
+    <section class="pagehead"><div class="wrap"><div class="split">
+      <div class="split-main">
+        <a class="crumb label" href="/uk/#projects"><span aria-hidden="true">←</span><span data-i18n="back">Усі проєкти</span></a>
+        <p class="label"><span data-i18n="m.kind">Особистий проєкт · Користуюся щодня</span></p>
+        <h1 class="display" style="view-transition-name:p-mikycore">MikyCore</h1>
+        <p class="lead" data-i18n="m.sub">Особистий асистент, який повністю працює на моєму ПК.</p>
+        <p class="body dim" data-i18n="mc.lead">Особистий асистент у Telegram з мовною моделлю, яка повністю працює на моїй відеокарті на 8 ГБ: без підписок, жодні дані нікуди не надсилаються. Я користуюся ним щодня для школи. Це близько 21 000 рядків коду і 46 наборів тестів.</p>
+        <p class="actions"><a class="btn" href="https://t.me/mikybuilds" target="_blank" rel="noopener"><span data-i18n="hero.cta">Напиши мені в Telegram</span><span class="arr" aria-hidden="true">→</span></a><a class="more" href="/uk/projects/ios/"><span data-i18n="m.tour">Екрани застосунку</span><span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="split-aside"><dl class="facts"><div><dt class="label"><span data-i18n="sp.model">Модель</span></dt><dd>Qwen3 8B · Gemma 4 · Ollama</dd></div><div><dt class="label"><span data-i18n="sp.gpu">Відеокарта</span></dt><dd class="num">RTX 5060 · 8 GB</dd></div><div><dt class="label"><span data-i18n="sp.tools">Інструменти</span></dt><dd class="num"><span class="cnt" data-count="100">100</span>+</dd></div><div><dt class="label"><span data-i18n="sp.code">Код</span></dt><dd class="num"><span class="cnt" data-count="21000">21 000</span> <span data-i18n="sp.lines">рядків</span></dd></div><div><dt class="label"><span data-i18n="sp.tests">Тести</span></dt><dd class="num"><span class="cnt" data-count="46">46</span> <span data-i18n="sp.suites">наборів</span></dd></div><div><dt class="label"><span data-i18n="sp.pick">Правильний інструмент</span></dt><dd class="num"><span class="cnt" data-count="98">98</span>%</dd></div></dl></div>
+    </div></div></section>
+    <section class="sec first" id="flow"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="m.fh">Шлях одного повідомлення</h2><p class="lead" data-i18n="hw.back">Відповідь повертається на телефон за кілька секунд.</p></div>
+      <ol class="steps"><li data-r style="--d:0ms"><b data-i18n="hw.n1t">Мій телефон</b><span data-i18n="hw.n1d">Я пишу або надсилаю голосове в Telegram, навіть зі школи.</span></li><li data-r style="--d:60ms"><b data-i18n="hw.n2t">Мій ПК</b><span data-i18n="hw.n2d">Qwen3 8B працює на RTX 5060 з 8 ГБ, Whisper розпізнає голос. Жодних платних сервісів.</span></li><li data-r style="--d:120ms"><b data-i18n="hw.n3t">Понад 100 інструментів</b><span data-i18n="hw.n3d">Classeviva, Classroom, Subito, Obsidian, пошта, браузер: модель обирає потрібний.</span></li></ol>
+    </div></section>
+    <section class="sec" id="what"><div class="wrap"><div class="split">
+      <div class="split-main">
+        <h2 class="h2" data-i18n="m.wh">Що він робить</h2>
+        <div class="rows tight mt-m"><div class="row" data-r><span class="row-no meta">01</span><h3 class="h3" data-i18n="f1.t">Сам обирає потрібний інструмент</h3><p class="row-text" data-i18n="f1.d">У нього понад 100 інструментів: нагадування, файли, браузер, Google Classroom, пошта. У тестах на справжній моделі він обирає правильний у 98% випадків.</p></div><div class="row" data-r><span class="row-no meta">02</span><h3 class="h3" data-i18n="f2.t">Знаходить вигідне на Subito</h3><p class="row-text" data-i18n="f2.d">Читає оголошення, рахує ринкову ціну для кожної моделі й конфігурації (процесор, RAM, покоління), помічає шахраїв і пише мені лише тоді, коли пропозиція справді вигідна.</p></div><div class="row" data-r><span class="row-no meta">03</span><h3 class="h3" data-i18n="f3.t">Допомагає вчитися</h3><p class="row-text" data-i18n="f3.d">Перетворює уроки на конспекти в Obsidian, робить картки, усно опитує мене з оцінкою і планує повторення перед контрольними.</p></div><div class="row" data-r><span class="row-no meta">04</span><h3 class="h3" data-i18n="f4.t">Вдосконалюється сам, з мого дозволу</h3><p class="row-text" data-i18n="f4.d">Помічає, де помиляється, і пропонує правила, автоматизації й навіть нові плагіни на Python. Плагіни працюють в ізольованій пісочниці й запускаються лише після мого підтвердження.</p></div><div class="row" data-r><span class="row-no meta">05</span><h3 class="h3" data-i18n="f6.t">Безпечний за задумом</h3><p class="row-text" data-i18n="f6.d">Ризиковані дії просять підтвердження, паролі ніколи не проходять через модель, сторонній текст не може віддавати їй накази, і вона не обходить захист сайтів.</p></div><div class="row" data-r><span class="row-no meta">06</span><h3 class="h3" data-i18n="f5.t">Flowgorithm</h3><p class="row-text" data-i18n="f5.d">Створює блок-схеми й перевіряє їх запуском у написаному мною інтерпретаторі .fprg, який показує помилку і точний блок.</p></div><div class="row" data-r><span class="row-no meta">07</span><h3 class="h3" data-i18n="f7.t">Говорить і слухає</h3><p class="row-text" data-i18n="f7.d">Розуміє голосові повідомлення через Whisper і може відповідати вголос.</p></div></div>
+      </div>
+      <div class="split-aside"><figure class="figure" data-r><div class="shot" aria-hidden="true" style="--k:0.8"><div class="screen app">
+                <header class="a-hd a-chat-hd">
+                  <a class="a-sq"><svg width="22" height="22"><use href="#i-menu"/></svg></a>
+                  <div class="a-title"><b>MikyCore<i>.</i></b><span class="a-status"><u></u><em data-i18n="st.online">онлайн</em></span></div>
+                  <a class="a-btn a-btn-s"><b>10:40</b><span data-i18n="su.fi">Фізика</span></a>
+                </header>
+                <div class="a-main a-chat">
+                  <div class="a-day" data-i18n="g.today">Сьогодні, 15:42</div>
+                  <ol class="msgs static">
+                    <li class="me" data-i18n="g.me1">Що в мене завтра?</li>
+                    <li class="bot"><span class="av">M.</span><div class="bd">
+                      <p data-i18n="g.b1">Завтра в тебе 5 уроків, починаєш о 8:00. Найважливіше: контрольна з фізики на третьому уроці.</p>
+                      <div class="a-card a-sched">
+                        <div class="a-sched-h"><b data-i18n="g.day">Вівторок, 21 жовтня</b><span data-i18n="g.n5">5 уроків</span></div>
+                        <div class="a-sched-r"><span>8:00</span><span data-i18n="su.it">Італійська</span></div>
+                        <div class="a-sched-r"><span>8:55</span><span data-i18n="su.ma">Математика</span></div>
+                        <div class="a-sched-r hot"><span>10:40</span><b data-i18n="su.fi">Фізика</b><em data-i18n="m.test">контрольна</em></div>
+                        <div class="a-sched-r"><span>11:35</span><span data-i18n="su.st">Історія</span></div>
+                      </div>
+                      <div class="a-chips2"><span data-i18n="m.hw">Домашнє на завтра</span><span data-i18n="g.ch2">План повторення</span></div>
+                    </div></li>
+                  </ol>
+                </div>
+                <div class="a-composer">
+                  <div class="a-in"><span class="a-plus"><svg width="20" height="20"><use href="#i-plus"/></svg></span><span class="ph" data-i18n="g.ph">Напиши MikyCore…</span><span class="a-mic"><svg width="20" height="20" style="color:#fff"><use href="#i-mic"/></svg></span></div>
+                </div>
+              </div></div><figcaption class="meta"><span>Рис. 1 — </span><span data-i18n="m.cap">Розмова з MikyCore (приклад даних)</span></figcaption></figure></div>
+    </div></div></section>
+    <section class="sec" id="private"><div class="wrap"><div class="split">
+      <div class="split-main">
+        <h2 class="h2" data-i18n="m.ph">Код</h2>
+        <p class="lead wide" data-r data-i18n="m.p1">MikyCore працює з моїми шкільними даними, тож код не публічний. Якщо тобі цікаво, як він зроблений, охоче покажу: напиши мені.</p>
+        <p class="body dim" data-r data-i18n="m.p2">Найкращі ідеї потрапили в Lanterna, публічну версію без особистих даних. А ще є застосунок для iPhone.</p>
+        <p class="actions" data-r><a class="btn" href="https://t.me/mikybuilds" target="_blank" rel="noopener"><span data-i18n="hero.cta">Напиши мені в Telegram</span><span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+    </div></div></section>
+<section class="sec" id="more"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="next.title">Інші проєкти</h2></div>
+      <div class="index" data-r><a class="index-row" href="/uk/projects/lanterna/"><span class="row-no meta">01</span><span class="row-title h3" style="view-transition-name:p-lanterna">Lanterna</span><span class="row-desc" data-i18n="pj.lan.d">Безкоштовний ШІ-асистент для Windows і Linux: працює з безкоштовними хмарними моделями або з твоїми локальними. Відкритий код, без телеметрії.</span><span class="row-meta"><span class="row-k meta">Python · MIT</span><span class="row-s meta"><span><span class="dot" aria-hidden="true"></span><span data-lv="v">v1.1.11</span></span><span class="arr" aria-hidden="true">→</span></span></span></a><a class="index-row" href="/uk/projects/ios/"><span class="row-no meta">03</span><span class="row-title h3" style="view-transition-name:p-ios" data-i18n="pj.ios.n">MikyCore для iPhone</span><span class="row-desc" data-i18n="pj.ios.d">Нативний застосунок бота: чат, твій день, оцінки, Classroom і віджети на головному екрані.</span><span class="row-meta"><span class="row-k meta">Swift · SwiftUI · WidgetKit</span><span class="row-s meta"><span data-i18n="ix.private">Закритий код</span><span class="arr" aria-hidden="true">→</span></span></span></a><a class="index-row" href="/uk/projects/sites/"><span class="row-no meta">04</span><span class="row-title h3" style="view-transition-name:p-sites" data-i18n="pj.sites.n">Сайти для місцевих закладів</span><span class="row-desc" data-i18n="pj.sit.d">Бот, який знаходить заклади без сайту, робить їм сайт і готує набір із QR-кодом, щоб принести особисто.</span><span class="row-meta"><span class="row-k meta">Python · OpenStreetMap · Netlify</span><span class="row-s meta"><span data-i18n="ix.private">Закритий код</span><span class="arr" aria-hidden="true">→</span></span></span></a></div>
+    </div></section>
+<section class="sec" id="contact"><div class="wrap">
+      <div class="sec-head"><h2 class="h2" data-i18n="ct.title">Контакти</h2><p class="lead" data-i18n="ct.lead">Пиши мені в Telegram: зазвичай відповідаю того ж дня.</p></div>
+      <div class="contact-list" data-r><a class="contact-row" href="https://t.me/mikybuilds" target="_blank" rel="me noopener"><span class="h3">Telegram</span><span class="meta">@mikybuilds</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="https://github.com/mikybuilds" target="_blank" rel="me noopener"><span class="h3">GitHub</span><span class="meta">mikybuilds</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="https://www.linkedin.com/in/mykhailo-zhupanov/" target="_blank" rel="me noopener"><span class="h3">LinkedIn</span><span class="meta">mykhailo-zhupanov</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="https://www.instagram.com/mishh9ar/" target="_blank" rel="me noopener"><span class="h3">Instagram</span><span class="meta">@mishh9ar</span><span class="arr" aria-hidden="true">↗</span></a><a class="contact-row" href="/uk/cv/"><span class="h3" data-i18n="cv.row">Резюме</span><span class="meta" data-i18n="cv.rowm">одна сторінка, можна надрукувати</span><span class="arr" aria-hidden="true">→</span></a></div>
+    </div></section>
+
+  </main>
+<footer class="site-foot"><div class="wrap">
+    <p class="small dim"><span data-i18n="foot">Статичний сайт на HTML, CSS і JavaScript, зібраний за допомогою Astro.</span> © <span id="year">2026</span> Mykhailo Zhupanov <span lang="uk">(Михайло Жупанов · Міша Жупанов)</span></p>
+    <a class="small" href="#main" data-i18n="totop">Нагору</a>
+  </div></footer>
+  <script src="/lab/s/site.js?v=58"></script>
+</body>
+</html>
