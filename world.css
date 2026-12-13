@@ -210,7 +210,7 @@ html.js.w-dive:not(.w-off) #w-progetti .box.on .box-in > .sub { transition-delay
 .w-pre-lamp .pd { fill: #9C6420; }
 .w-pre-lamp .pg { fill: #2A1D10; fill: color-mix(in srgb, #2A1D10, #B86A1E calc(var(--p, 0) * 70%)); }
 .w-pre-lamp .pf { fill: #4A2710; fill: color-mix(in srgb, #4A2710, #F08A24 calc(var(--p, 0) * 100%)); }
-.w-pre-lamp .pF { fill: #5A3014; fill: color-mix(in srgb, #5A3014, #FFF4D6 calc(var(--p, 0) * var(--p, 0) * 100%)); }
+.w-pre-lamp .pF { fill: #6A3410; fill: color-mix(in srgb, #6A3410, #FFD27A calc(min(1, var(--p, 0) * 1.4) * 100%)); }
 .w-pre-n { position: relative; margin: 0; min-width: 4ch; text-align: center; font: 600 46px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--ink); text-shadow: 3px 3px 0 #000; }
 .w-pre-bar { position: relative; box-sizing: content-box; width: 237px; height: 14px; padding: 3px; border: 3px solid #E3A03A; box-shadow: 3px 3px 0 #000; }
 .w-pre-bar i { display: block; height: 100%; width: calc(var(--n, 0) * 12px - 3px); max-width: 100%; background: repeating-linear-gradient(90deg, #FFCF6B 0 9px, transparent 9px 12px); }
