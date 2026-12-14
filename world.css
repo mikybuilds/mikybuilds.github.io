@@ -139,10 +139,13 @@ div.w-bot { display: grid; gap: 0.6em; max-width: 94%; }
 .w-chat-cap a::after { content: " →"; }
 html.js:not(.w-off) #w-chiedi .box.w-chat { position: fixed; left: 0; top: 0; right: auto; bottom: auto; width: var(--cw, 600px); height: var(--ch, 400px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; background: var(--c-bg); font-size: var(--fs, 17px); text-shadow: none; transform-origin: 0 0; }
 html.js:not(.w-off) #w-chiedi .w-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-/* on a phone the questions are one row to swipe (the next one peeks in), so the answer keeps most of the window */
-html.js:not(.w-off) #w-chiedi .w-chat-tall .w-ask-q { flex-wrap: nowrap; gap: 0.4em; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -0.2em; padding: 0 0.2em; }
-html.js:not(.w-off) #w-chiedi .w-chat-tall .w-ask-q::-webkit-scrollbar { display: none; }
-html.js:not(.w-off) #w-chiedi .w-chat-tall .w-chip { flex: 0 0 74%; min-height: 3.6em; scroll-snap-align: start; }
+/* on a phone the four questions are a 2 × 2 grid of short words, all in sight: no scrolling in the window (iOS does not scroll
+   inside a box laid on the scene with matrix3d) */
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-ask-q { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; }
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-chip { min-height: 2.9em; padding: 0.35em 0.7em; }
+.w-chip-s { display: none; }
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-chip-l { display: none; }
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-chip-s { display: inline; }
 
 /* ---------- the commit trail: the list of days, the label over the lit firefly ---------- */
 .w-hint-touch { display: none; }
@@ -351,3 +354,6 @@ html:not(.js) .w-hud, html:not(.js) .w-tool, #w-sound[hidden] { display: none; }
   .w-dashes, .w-hud .w-zone, .w-cue { display: none; }
   .w-days { max-height: 30vh; }
 }
+
+/* on a phone the code in the window wraps: a box laid on the scene does not scroll sideways on iOS */
+html.js:not(.w-off) #w-chiedi .w-chat-tall .w-code { white-space: pre-wrap; overflow-wrap: anywhere; }
