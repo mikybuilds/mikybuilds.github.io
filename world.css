@@ -357,3 +357,5 @@ html:not(.js) .w-hud, html:not(.js) .w-tool, #w-sound[hidden] { display: none; }
 
 /* on a phone the code in the window wraps: a box laid on the scene does not scroll sideways on iOS */
 html.js:not(.w-off) #w-chiedi .w-chat-tall .w-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* ?fps: how fast the film runs on this device */
+.w-meter { position: fixed; z-index: 9; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 3px 8px; background: #000c; color: #FFD27A; font: 12px/1.3 var(--font-mono, monospace); white-space: nowrap; pointer-events: none; }
